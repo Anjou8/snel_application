@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Agents SNEL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #87CEEB; /* Bleu ciel */
+            color: black;
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+        .container-custom {
+            max-width: 900px;
+            margin-top: 30px;
+        }
+        input, select {
+            margin-bottom: 10px;
+        }
+        table {
+            color: black;
+        }
+        .btn-group-custom {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container text-center">
+    <img src="logo_snel.webp" alt="Logo SNEL" class="logo img-fluid">
+    <h2>Gestion des Agents</h2>
+
+    <div class="container-custom mx-auto">
+        <form id="agentForm">
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom :</label>
+                <input type="text" id="nom" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="prenom" class="form-label">Prénom :</label>
+                <input type="text" id="prenom" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="dateNaissance" class="form-label">Date de Naissance :</label>
+                <input type="date" id="dateNaissance" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="sexe" class="form-label">Sexe :</label>
+                <select id="sexe" class="form-control" required>
+                    <option value="">--Sélectionner--</option>
+                    <option value="Masculin">Masculin</option>
+                    <option value="Féminin">Féminin</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="fonction" class="form-label">Fonction :</label>
+                <input type="text" id="fonction" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="adresse" class="form-label">Adresse :</label>
+                <input type="text" id="adresse" class="form-control" required>
+            </div>
+
+            <!-- Boutons -->
+            <div class="d-flex flex-column gap-2 w-250">
+                <center><button type="submit" class="btn btn-primary w-50">Ajouter</button>
+                <button type="button" id="searchBtn" class="btn btn-secondary w-50">Rechercher</button>
+                <button type="button" id="modifyBtn" class="btn btn-warning w-50">Modifier</button></center>
+            </div>
+        </form>
+
+        <div class="mt-3">
+            <p>Matricule généré : <span id="generatedMatricule" class="fw-bold"></span></p>
+        </div>
+
+        <div class="agent-list">
+            <h3>Liste des Agents</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Date Naissance</th>
+                        <th>Sexe</th>
+                        <th>Fonction</th>
+                        <th>Adresse</th>
+                    </tr>
+                </thead>
+                <tbody id="agentTableBody">
+                    <!-- Agents apparaîtront ici -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn btn-dark mt-3">Retour à l’accueil</a>
+</div>
+
+<script>
+    const agentForm = document.getElementById('agentForm');
+    const agentTableBody = document.getElementById('agentTableBody');
+    const generatedMatricule = document.getElementById('generatedMatricule');
+    const searchBtn = document.getElementById('searchBtn');
+    const modifyBtn = document.getElementById('modifyBtn');
+
+    const agents = [];
+
+    function generateMatricule() {
+        // Exemple : AG + 4 lettres majuscules + 3 chiffres
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let codeLetters = '';
+        for(let i=0;i<4;i++){
+            codeLetters += letters.charAt(Math.floor(Math.random()*letters.length));
+        }
+        const codeNumbers = Math.floor(100 + Math.random()*900);
+        return 'AG' + codeLetters + codeNumbers;
+    }
+
+    agentForm.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        const nom = document.getElementById('nom').value;
+        const prenom = document.getElementById('prenom').value;
+        const dateNaissance = document.getElementById('dateNaissance').value;
+        const sexe = document.getElementById('sexe').value;
+        const fonction = document.getElementById('fonction').value;
+        const adresse = document.getElementById('adresse').value;
+
+       const matricule = generateMatricule();
+        const agent = { matricule, nom, prenom, dateNaissance, sexe, fonction, adresse };
+        agents.push(agent);
+
+        // Ajouter au tableau
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${matricule}</td><td>${nom}</td><td>${prenom}</td><td>${dateNaissance}</td><td>${sexe}</td><td>${fonction}</td><td>${adresse}</td>`;
+        agentTableBody.appendChild(row);
+
+        // Afficher le matricule généré
+        generatedMatricule.textContent = matricule;
+
+        // Réinitialiser le formulaire
+        agentForm.reset();
+    });
+
+    // Rechercher
+    searchBtn.addEventListener('click', () => {
+        const search = prompt("Entrez le matricule à rechercher :");
+        if (!search) return;
+        const agent = agents.find(a => a.matricule === search);
+        if (agent) alert(`Agent trouvé : ${agent.nom} ${agent.prenom}, Fonction: ${agent.fonction}`);
+        else alert("Agent non trouvé !");
+    });
+
+    // Modifier
+    modifyBtn.addEventListener('click', () => {
+        const search = prompt("Entrez le matricule à modifier :");
+        const agent = agents.find(a => a.matricule === search);
+        if (!agent) { alert("Agent non trouvé !"); return; }
+
+        const newFonction = prompt("Fonction actuelle: " + agent.fonction + "\nEntrez la nouvelle fonction :", agent.fonction);
+        if (newFonction) {
+            agent.fonction = newFonction;
+
+            // Réafficher le tableau
+            agentTableBody.innerHTML = "";
+            agents.forEach(a => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${a.matricule}</td><td>${a.nom}</td><td>${a.prenom}</td><td>${a.dateNaissance}</td><td>${a.sexe}</td><td>${a.fonction}</td><td>${a.adresse}</td>`;
+                agentTableBody.appendChild(row);
+            });
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

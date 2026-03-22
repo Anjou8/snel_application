@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accueil - SNEL</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #0b3d91;
+            color: white;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        img {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #ffd700;
+            color: black;
+        }
+
+        button:hover {
+            background-color: white;
+        }
+
+        #loginDiv {
+            margin-top: 30px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+        }
+
+        #error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="mainContainer">
+        <img src="logo_snel.webp" alt="Logo SNEL">
+        <h2>Qui êtes-vous ?</h2>
+        <button onclick="choisirRole('client')">Client</button>
+        <button onclick="choisirRole('agent')">Agent</button>
+    </div>
+
+    <div class="container" id="loginDiv" style="display:none;">
+        <h3 id="loginTitle"></h3>
+        <input type="text" id="username" placeholder="Nom"><br>
+        <input type="password" id="password" placeholder="Mot de passe"><br>
+        <button onclick="login()">Se connecter</button>
+        <div id="error"></div>
+    </div>
+
+    <script>
+        let selectedRole = null;
+
+        function choisirRole(role) {
+            selectedRole = role;
+
+            // Masquer le choix initial
+            document.getElementById("mainContainer").style.display = "none";
+
+            // Afficher la fenêtre de login
+            document.getElementById("loginDiv").style.display = "block";
+
+            // Titre login
+            document.getElementById("loginTitle").innerText = role.toUpperCase() + " - Connexion";
+        }
+
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            let errorDiv = document.getElementById("error");
+
+            // Vérification des identifiants
+            if(selectedRole === "client" && user === "client" && pass === "1234") {
+                localStorage.setItem("role", "client");
+                window.location.href = "menu.html";
+            } 
+            else if(selectedRole === "agent" && user === "admin" && pass === "12345") {
+                localStorage.setItem("role", "agent");
+                window.location.href = "menu.html";
+            } 
+            else {
+                errorDiv.innerText = "Nom ou mot de passe incorrect !";
+            }
+        }
+
+        // 🔒 Redirection si déjà connecté
+        window.onload = function() {
+            let role = localStorage.getItem("role");
+            if(role) {
+                window.location.href = "menu.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Duplicatas SNEL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #FF0000; /* Rouge */
+            color: white;
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+        .container-custom {
+            max-width: 800px;
+            margin-top: 30px;
+        }
+        input {
+            margin-bottom: 10px;
+        }
+        table {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container text-center">
+    <img src="logo_snel.webp" alt="Logo SNEL" class="logo img-fluid">
+    <h2>Gestion des Duplicatas</h2>
+
+    <div class="container-custom mx-auto">
+        <form id="duplicataForm">
+            <div class="mb-3">
+                <label for="nomClient" class="form-label">Nom Client :</label>
+                <input type="text" id="nomClient" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="montant" class="form-label">Montant :</label>
+                <input type="number" id="montant" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="dateDuplicata" class="form-label">Date :</label>
+                <input type="date" id="dateDuplicata" class="form-control" required>
+            </div>
+
+            <div class="d-flex flex-column gap-2 w-250">
+               <center><button type="submit" class="btn btn-primary w-50">Enregistrer</button>
+                <button type="button" id="printBtn" class="btn btn-dark w-50">Imprimer</button></center>
+            </div>
+        </form>
+
+        <div class="mt-3">
+            <p>Id Duplicata généré : <span id="generatedDuplicataId" class="fw-bold"></span></p>
+        </div>
+
+        <div class="duplicata-list">
+            <h3>Liste des Duplicatas</h3>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Id Duplicata</th>
+                        <th>Nom Client</th>
+                        <th>Montant</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="duplicataTableBody">
+                    <!-- Les duplicatas apparaîtront ici -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn btn-dark mt-3">Retour à l’accueil</a>
+</div>
+
+<script>
+    const duplicataForm = document.getElementById('duplicataForm');
+    const duplicataTableBody = document.getElementById('duplicataTableBody');
+    const generatedDuplicataId = document.getElementById('generatedDuplicataId');
+    const printBtn = document.getElementById('printBtn');
+
+    const duplicatas = [];
+    let duplicataIdCounter = 1;
+
+    duplicataForm.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        const nomClient = document.getElementById('nomClient').value;
+        const montant = document.getElementById('montant').value;
+        const dateDuplicata = document.getElementById('dateDuplicata').value;
+
+        const duplicata = {
+            id: duplicataIdCounter++,
+            nomClient,
+            montant,
+            dateDuplicata
+        };
+        duplicatas.push(duplicata);
+
+        // Ajouter au tableau
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${duplicata.id}</td><td>${nomClient}</td><td>${montant}</td><td>${dateDuplicata}</td>`;
+        duplicataTableBody.appendChild(row);
+
+        // Afficher l'id généré
+        generatedDuplicataId.textContent = duplicata.id;
+
+        // Réinitialiser le formulaire
+        duplicataForm.reset();
+    });
+
+    printBtn.addEventListener('click', () => {
+        window.print();
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

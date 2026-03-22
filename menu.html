@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu - SNEL</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #0b3d91;
+            color: white;
+            text-align: center;
+        }
+
+        img {
+            width: 100px;
+            margin-top: 20px;
+        }
+
+        #menu {
+            margin-top: 30px;
+        }
+
+        button {
+            display: block;
+            width: 220px;
+            margin: 10px auto;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            background-color: #ffd700;
+            color: black;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+
+    <img src="logo_snel.webp">
+    <h2>Menu</h2>
+
+    <div id="menu"></div>
+
+    <button onclick="changer()">Changer de profil</button>
+
+    <script>
+        let role = localStorage.getItem("role");
+        let menu = document.getElementById("menu");
+
+        if (role === "client") {
+            menu.innerHTML = `
+                <button onclick="go('clients.html')">Client</button>
+                <button onclick="go('facture.html')">Facture</button>
+                <button onclick="go('paiement.html')">Paiement</button>
+            `;
+        } 
+        else if (role === "agent") {
+            menu.innerHTML = `
+                <button onclick="go('agent.html')">Agent</button>
+                <button onclick="go('clients.html')">Client</button>
+                <button onclick="go('facture.html')">Facture</button>
+                <button onclick="go('paiement.html')">Paiement</button>
+                <button onclick="go('duplicata.html')">Duplicata</button>
+            `;
+        }
+
+        function go(page) {
+            window.location.href = page;
+        }
+
+        function changer() {
+            localStorage.removeItem("role");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
